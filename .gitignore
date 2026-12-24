@@ -1,0 +1,23 @@
+# Secrets and local overrides
+.env*
+!.env.example
+*.pem
+*.key
+.npmrc
+.vercel/
+# Dependencies and build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.pnpm-store/
+# Generated vision runtime and downloaded model files
+/public/hand/*
+!/public/hand/vision-log.js
+# Local files
+.DS_Store
+*.log
+coverage/
+test-results/
+playwright-report/

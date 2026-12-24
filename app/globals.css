@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  background: #210f18;
+}
+button { cursor: pointer; }
+button:disabled { cursor: wait; }
+button:focus-visible, a:focus-visible { outline: 2px solid #ffe3aa; outline-offset: 4px; }
