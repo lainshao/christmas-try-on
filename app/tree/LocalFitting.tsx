@@ -8,9 +8,10 @@ type Props = {
   stream: MediaStream;
   id: string;
   replay: number;
+  onUnavailable?: () => void;
 };
 
-export function LocalFitting({ stream, id, replay }: Props) {
+export function LocalFitting({ stream, id, replay, onUnavailable }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const texture = useRef<Awaited<ReturnType<typeof garmentTexture>> | null>(
     null,
@@ -58,7 +59,12 @@ export function LocalFitting({ stream, id, replay }: Props) {
     const failed = () => {
       if (!dead) {
         setPainted("");
-        setHint("请先运行 pnpm setup:vision，再刷新页面重试");
+        if (onUnavailable) return onUnavailable();
+        setHint(
+          process.env.NEXT_PUBLIC_TREE_PLATFORM === "web"
+            ? "试衣镜加载失败，请检查网络或换浏览器重试"
+            : "请先运行 pnpm setup:vision，再刷新页面重试",
+        );
       }
     };
     function tick(now: number) {
@@ -138,15 +144,21 @@ export function LocalFitting({ stream, id, replay }: Props) {
       }
       frame = requestAnimationFrame(tick);
     }
-    start().catch(failed);
+    const timeout = onUnavailable
+      ? window.setTimeout(failed, 45000)
+      : undefined;
+    start()
+      .catch(failed)
+      .finally(() => window.clearTimeout(timeout));
     return () => {
       dead = true;
+      window.clearTimeout(timeout);
       cancelAnimationFrame(frame);
       detector?.close();
       video.pause();
       video.srcObject = null;
     };
-  }, [stream]);
+  }, [stream, onUnavailable]);
   const showing = painted === id && !missing;
   return (
     <>

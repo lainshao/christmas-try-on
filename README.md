@@ -6,6 +6,12 @@ A gesture-controlled Christmas wardrobe built with Next.js, Canvas and MediaPipe
 
 ![开源版实机画面，金色光带绕成圣诞树，树上挂着插画穿搭卡片](docs/tree.png)
 
+## [直接玩网页版](https://lainshao.github.io/christmas-try-on/)
+
+手机和电脑都能打开。滑动转树，点卡片或「抽一套穿搭」看插画和祝福。可在卡片页点「用相机试穿」，也可以先在树下点「开启手势选衣」。相机和识别模型按需启动，画面在浏览器内处理。返回树页会停止本次试穿和手势。拒绝相机权限也能继续抽签、换款。
+
+**网页只提供本机二维贴图，无需登录或 API 密钥，不消耗 TryItOn 积分。** 初次使用相机时需要下载识别模型，建议使用较新的系统浏览器。想启用付费 AI 试穿，请按下面的步骤在本机运行源码，使用你自己的账户。
+
 ## 先在本机跑起来
 
 准备 [Node.js](https://nodejs.org/) 24 或以上版本和 [pnpm](https://pnpm.io/installation) 11。推荐使用桌面版 Chrome，首次安装需要联网。
@@ -48,6 +54,15 @@ pnpm dev
 3. 选衣、入镜并确认开始。没有密钥或积分不足时，返回树页继续用本地模式。[官方实时试穿文档](https://docs.tryiton.now/docs/guides/live-tryon-quickstart)说明了服务端密钥和浏览器临时会话的分工。
 
 **这个项目面向本机单人使用。** 启动命令只监听 `127.0.0.1`。不要把带密钥的服务通过端口映射或反向代理开放给其他人。多人部署前还需要身份验证、会话隔离、费用限额和请求频率限制。
+
+## 构建独立的公开体验版
+
+[网页入口](demo/entry.tsx)与[本机版](app/tree/page.tsx)共用[圣诞树](app/tree/Tree.tsx)。安装依赖后可单独构建以下两个目录。
+
+- `pnpm build:demo` 输出到 `out/web/`，包含页面、插画和手势及姿态识别文件。将该目录作为静态网站根目录，用 HTTPS 访问。仓库的 [Pages 工作流](.github/workflows/pages.yml)只允许手动从 main 发布该目录，无需设置任何试穿服务密钥。
+- `pnpm build:mini` 输出到 `out/mini/`，适合打包为「圣诞穿搭签」。保留触屏转树、抽签、换装卡和祝福，移除了相机、联网请求与 WebAssembly。发布到小红书前还需按[平台开发指南](https://miniapp-sandbox.xiaohongshu.com/minitool/guide)用当前上传页口令校验，在模拟器与真机预览并提交审核。
+
+构建脚本只收录列出的静态资源，发现多余文件时会停止。每次仅发布对应目录内的文件，保留许可说明。不要上传项目根目录或 `.env.local`。
 
 ## 怎么换成自己的衣服
 

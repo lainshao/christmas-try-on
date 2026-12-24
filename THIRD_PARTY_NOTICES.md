@@ -16,3 +16,7 @@ The project license covers this repository’s contributions. Dependencies, mode
 - [Next.js](https://github.com/vercel/next.js/blob/canary/license.md), [React](https://github.com/facebook/react/blob/main/LICENSE) and [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE) are MIT-licensed. Tailwind’s build tool uses [Lightning CSS](https://github.com/parcel-bundler/lightningcss/blob/master/LICENSE) under MPL-2.0. [Sharp](https://github.com/lovell/sharp) uses [libvips](https://github.com/libvips/libvips/blob/master/LICENSE) under LGPL-3.0-or-later when regenerating the sample artwork. Those binaries are installed separately by the package manager.
 
 See [package.json](package.json) and [pnpm-lock.yaml](pnpm-lock.yaml) for the full dependency versions.
+
+## Static demo distributions
+
+The web demo includes the MediaPipe browser runtime, Hand Landmarker and Pose Landmarker Lite with the [upstream license](https://github.com/google-ai-edge/mediapipe/blob/v0.10.32/LICENSE) in `hand/LICENSE.txt`. See the [maintainer's model license clarification](https://github.com/google-ai-edge/mediapipe/issues/6355#issuecomment-5997480830). The offline mini edition omits the runtime and models. Both editions preserve the MIT notices for this project, React, React DOM and Scheduler inside the script. [esbuild](https://github.com/evanw/esbuild/blob/main/LICENSE.md) is a build-time tool.

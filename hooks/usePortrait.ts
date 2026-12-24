@@ -1,3 +1,4 @@
+import { visionURL } from "@/lib/tree-assets";
 import { frameReader } from "@/lib/camera-source";
 import { useEffect, useRef, useState, type RefObject } from "react";
 
@@ -120,7 +121,7 @@ export function usePortrait(
       const files = await visionFiles();
       if (dead) return;
       segmenter = await ImageSegmenter.createFromOptions(files, {
-        baseOptions: { modelAssetPath: "/hand/selfie-landscape.tflite" },
+        baseOptions: { modelAssetPath: visionURL("selfie-landscape.tflite") },
         runningMode: "IMAGE",
         outputConfidenceMasks: true,
         outputCategoryMask: false,
@@ -152,7 +153,7 @@ export async function newPortraitDetector(
   const files = await visionFiles();
 
   return PoseLandmarker.createFromOptions(files, {
-    baseOptions: { modelAssetPath: "/hand/pose.task" },
+    baseOptions: { modelAssetPath: visionURL("pose.task") },
     runningMode,
     outputSegmentationMasks: true,
   });

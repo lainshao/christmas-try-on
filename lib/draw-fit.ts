@@ -1,8 +1,9 @@
+import { garmentURL } from "@/lib/tree-assets";
 import { measureBody, patterns, pinRow, type Joint } from "./local-fit";
 
 export async function garmentTexture(id: string) {
   const image = new Image();
-  image.src = "/api/garments/" + id;
+  image.src = garmentURL(id);
   await image.decode();
   const fabric = document.createElement("canvas");
   fabric.width = 900;

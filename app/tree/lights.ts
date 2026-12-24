@@ -88,7 +88,7 @@ export function illuminate(
   const root = canvas.parentElement!;
   const title = root.querySelector("h1")!;
   const start = performance.now();
-  let skip = false,
+  let skip = process.env.NEXT_PUBLIC_TREE_PLATFORM === "mini",
     previousReplay = motion.replay;
   const skipIntro = (event?: MouseEvent) => {
     if (
@@ -114,7 +114,7 @@ export function illuminate(
     last = -100;
   function paint(now: number) {
     id = requestAnimationFrame(paint);
-    if (stage.parentElement?.inert) return;
+    if (document.hidden || stage.parentElement?.hasAttribute("inert")) return;
     if (motion.replay !== previousReplay) {
       skip = false;
       previousReplay = motion.replay;
@@ -128,14 +128,18 @@ export function illuminate(
     const box = canvas.getBoundingClientRect(),
       st = stage.getBoundingClientRect();
     if (!st.width) return;
-    const scale = Math.min(devicePixelRatio, 2);
+    const scale = Math.min(
+      devicePixelRatio,
+      2,
+      2048 / Math.max(box.width, box.height),
+    );
     const w = Math.round(box.width * scale),
       h = Math.round(box.height * scale);
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
     }
-    ctx.resetTransform();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const time = reduced ? 2 : (now - start) / 1000;
     ctx.scale(scale, scale);
@@ -168,7 +172,7 @@ export function illuminate(
     function expose() {
       if (settle === 1) return;
       ctx.save();
-      ctx.resetTransform();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       const intensity = 1 - settle;
       if (intensity > 0) {
         // A downsampled copy gives each grain both a fine core and a broad halo.

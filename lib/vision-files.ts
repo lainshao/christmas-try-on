@@ -1,3 +1,4 @@
+import { visionURL } from "@/lib/tree-assets";
 import { FilesetResolver } from "@mediapipe/tasks-vision";
 
 export {
@@ -7,6 +8,6 @@ export {
 } from "@mediapipe/tasks-vision";
 
 export async function visionFiles() {
-  const files = await FilesetResolver.forVisionTasks("/hand");
-  return { ...files, assetLoaderPath: "/hand/vision-log.js" };
+  const files = await FilesetResolver.forVisionTasks(visionURL());
+  return { ...files, assetLoaderPath: visionURL("vision-log.js") };
 }

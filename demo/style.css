@@ -1,0 +1,448 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+  box-sizing: border-box;
+}
+html,
+body {
+  background: #210f18;
+  color: #fff6e9;
+  min-height: 100%;
+  font-family: "PingFang SC", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+button:focus-visible {
+  outline: 2px solid #ffe3aa;
+  outline-offset: 4px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  pointer-events: none;
+}
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 50%, #652637, #160e15);
+  text-align: center;
+}
+.splash strong {
+  font:
+    italic 7vw Georgia,
+    serif;
+  color: #f1d6ab;
+}
+.splash p {
+  padding: 18px 12px;
+  font-size: 16px;
+}
+.enable-hand.lucky span {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+.gift .glass {
+  padding: 16px 0;
+}
+.gift .mirror-head {
+  min-height: 36px;
+}
+.gift .options {
+  position: relative;
+  justify-content: flex-start;
+  overflow-y: hidden;
+}
+.gift .options img {
+  height: 100%;
+  object-fit: contain;
+}
+.gift .options button {
+  flex-shrink: 0;
+  aspect-ratio: 0.81;
+}
+.gift .unwrapped {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: min(53svh, 590px);
+  touch-action: pan-y;
+  user-select: none;
+  margin-top: 10px;
+}
+.unwrapped:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #e1925336, transparent 66%);
+  pointer-events: none;
+}
+.unwrapped figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(90%, 39svh, 410px);
+  height: 96%;
+  padding: 1.3svh;
+  background: #fff4de;
+  color: #481c20;
+  box-shadow:
+    0 24px 34px #0b030766,
+    0 0 48px #ffc27724;
+  transform: rotate(-2deg);
+  animation: arrive 0.3s ease-out;
+}
+.unwrapped img {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: contain;
+  background: #f7efe1;
+  mix-blend-mode: multiply;
+}
+.unwrapped figcaption {
+  text-align: center;
+  padding: 0.7svh 0 0.4svh;
+  font:
+    500 clamp(12px, 1.55svh, 16px) / 1.55 "Songti SC",
+    "STSong",
+    serif;
+}
+.unwrapped em {
+  display: block;
+  font:
+    italic clamp(21px, 3.25svh, 42px) / 1.2 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5svh;
+}
+.gift-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 1.5svh;
+}
+.gift-actions .enable-hand {
+  position: static;
+  translate: none;
+  font-size: 14px;
+  padding: 13px 26px;
+}
+.gift-actions button {
+  min-height: 40px;
+}
+.privacy {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #dac4bf;
+  text-align: center;
+  margin: 12px 6px 0;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .hand-controls .mode-toggle {
+    min-height: 44px;
+  }
+  .noel-body {
+    padding-top: max(61px, env(safe-area-inset-top));
+  }
+  .pine {
+    width: min(108vw, 60svh);
+    margin-top: clamp(2px, calc((100svh - 108vw - 305px) / 2), 95px);
+  }
+  .turn-tree {
+    bottom: -6%;
+  }
+  .invitation small {
+    bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  .hand-controls {
+    bottom: max(52px, calc(env(safe-area-inset-bottom) + 27px));
+  }
+  .noel header {
+    top: 8px;
+    height: 44px;
+    min-height: 0;
+  }
+  .gift .glass {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .gift .unwrapped {
+    height: min(52svh, 114vw);
+  }
+  .mirror-head h2 {
+    flex: 1;
+  }
+  .glass .reflection {
+    aspect-ratio: auto;
+    height: min(56svh, 116vw);
+  }
+  .glass .reflection canvas {
+    object-fit: cover;
+  }
+  .gift .options button {
+    width: min(13vw, 7svh);
+  }
+}
+@media (max-height: 690px) and (orientation: portrait) {
+  .noel-body {
+    padding: 56px 0 125px;
+  }
+  .pine {
+    width: min(102vw, 54svh);
+  }
+  .noel h1 {
+    font-size: 10vw;
+    margin: 4px 0 5px;
+  }
+  .invitation p {
+    font-size: 12px;
+  }
+  .gift .unwrapped {
+    height: 46svh;
+  }
+  .gift-actions {
+    margin-top: 3px;
+  }
+  .privacy {
+    margin-top: 8px;
+  }
+  .turn-tree {
+    bottom: -7%;
+  }
+  .invitation small {
+    bottom: 13px;
+  }
+  .hand-controls {
+    bottom: 38px;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .gift .unwrapped {
+    height: 50svh;
+  }
+  .gift .glass {
+    width: min(90vw, 620px);
+  }
+  .gift .reflection {
+    height: 48svh;
+    aspect-ratio: auto;
+  }
+  .gift .reflection canvas {
+    object-fit: contain;
+  }
+  .gift .options,
+  .privacy {
+    display: none;
+  }
+  .gift-actions {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noel *,
+  .noel *:before,
+  .noel *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  .mini .noel header {
+    display: none;
+  }
+  .mini .noel-body {
+    padding-top: max(70px, calc(env(safe-area-inset-top) + 50px));
+  }
+  .mini .gift .glass {
+    padding-top: max(72px, calc(env(safe-area-inset-top) + 50px));
+  }
+  .mini .mirror-head .bell-switch {
+    display: none;
+  }
+  .mini .mirror-head h2 {
+    flex: 1;
+  }
+  .mini .gift .unwrapped {
+    height: min(48svh, 110vw);
+  }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  .noel-body {
+    padding-bottom: 112px;
+  }
+  .pine {
+    width: min(103vw, calc(100svh - 305px));
+  }
+  .mini .pine {
+    width: min(103vw, calc(100svh - 310px));
+  }
+  .turn-tree {
+    bottom: -8%;
+  }
+}
+@media (orientation: portrait) and (max-height: 690px) {
+  .pine {
+    width: min(103vw, calc(100svh - 275px));
+  }
+  .mini .pine {
+    width: min(103vw, calc(100svh - 288px));
+  }
+  .noel h2 {
+    font-size: 18px;
+  }
+  .mini .gift .unwrapped {
+    height: 43svh;
+  }
+}
+@supports not (height: 1svh) {
+  .noel,
+  .noel-body {
+    min-height: 100vh;
+  }
+  .noel header {
+    height: 52px;
+  }
+  .pine {
+    width: 50vw;
+    height: 50vw;
+  }
+  .noel h1 {
+    font-size: 8vw;
+  }
+  .noel h2 {
+    font-size: 18px;
+  }
+  .invitation p {
+    font-size: 12px;
+  }
+  .print em,
+  .print em.long-caption {
+    font:
+      italic 9px/1.4 Georgia,
+      serif;
+  }
+  .print span {
+    height: 10vw;
+  }
+  .mirror {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .gift .glass {
+    width: 92vw;
+  }
+  .gift .unwrapped {
+    height: 46vh;
+    margin: 12px 0;
+  }
+  .gift .unwrapped figure {
+    width: 38vh;
+    max-width: 90%;
+    padding: 10px;
+  }
+  .unwrapped figcaption {
+    font-size: 12px;
+  }
+  .unwrapped em {
+    font-size: 22px;
+  }
+  .gift .options button {
+    width: 11vw;
+    height: 14vw;
+    max-width: 7vh;
+    max-height: 9vh;
+    margin: 0 3px;
+  }
+  .gift-actions .enable-hand,
+  .hand-controls .enable-hand {
+    margin-right: 12px;
+  }
+  .mini .hand-controls .enable-hand {
+    margin-right: 0;
+  }
+  .noel .mirror-head h2 {
+    font-size: 14px;
+  }
+  .swap-instructions span {
+    margin: 0 8px;
+  }
+  .turn-tree {
+    bottom: -7%;
+    transform: translateX(-50%);
+  }
+  @media (orientation: portrait) {
+    .pine,
+    .mini .pine {
+      width: 99vw;
+      height: 99vw;
+      max-height: 55vh;
+      max-width: 55vh;
+      margin: 2vh auto 0;
+      left: 0;
+      translate: none;
+    }
+    .noel-body,
+    .mini .noel-body {
+      padding: 68px 0 118px;
+    }
+    .noel h1 {
+      font-size: 10vw;
+      margin: 4px 0;
+    }
+    .print span {
+      height: 18vw;
+      max-height: 10vh;
+    }
+    .invitation small {
+      bottom: 14px;
+    }
+    .hand-controls {
+      bottom: 42px;
+    }
+    .mini .gift .glass {
+      padding-top: 65px;
+    }
+    .mini .gift .unwrapped {
+      height: 46vh;
+    }
+  }
+}
+@supports not (translate: -50%) {
+  .hand-controls,
+  .invitation small,
+  .turn-tree {
+    transform: translateX(-50%);
+  }
+  .print {
+    transform: translate(-50%, -50%);
+  }
+  .print.left-side {
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+  .print:not(.left-side) {
+    transform: translate(-50%, -50%) rotate(6deg);
+  }
+}
